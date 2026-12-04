@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>市场总览 · 电商竞品分析与直播选品测算</title>
+  <meta name="description" content="30,000 条多平台电商竞品数据的 SQL 清洗、价格带分析与直播选品测算。">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">EC</span>
+        <span class="brand-text">COMPETE<small>直播电商竞品实验室</small></span>
+      </a>
+      <nav class="nav" aria-label="主导航">
+        <a href="index.html" class="active">市场总览</a>
+        <a href="competitors.html">竞品对比</a>
+        <a href="finance.html">融资测算</a>
+      </nav>
+      <div class="header-badge"><span class="dot"></span>30,000 SKU · 4 平台</div>
+    </div>
+  </header>
+
+  <main>
+    <section class="wrap hero">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="eyebrow-line"></span>LIVE COMMERCE · COMPETITOR INTELLIGENCE</div>
+        <h1>把 30,000 条竞品数据，<br><span class="accent">变成直播选品的定价依据</span></h1>
+        <p class="lead">
+          统一 Olist、Amazon、Walmart、Lazada 四个平台的商品口径，用 SQL 完成清洗与指标归一，
+          再把价格带、品类结构和融资测算放进一个可交互的 Demo。
+        </p>
+        <div class="hero-actions">
+          <a class="btn primary" href="competitors.html">开始对比竞品 <span aria-hidden="true">→</span></a>
+          <a class="btn ghost" href="#method">查看数据方法</a>
+        </div>
+        <div class="hero-meta">
+          <span>30,000 条竞品记录</span>
+          <span>4 个真实平台</span>
+          <span>6 张 matplotlib 图表</span>
+          <span>3 个功能页</span>
+        </div>
+      </div>
+
+      <aside class="hero-card" aria-label="数据摘要">
+        <div class="hero-card-top">
+          <span>有效竞品样本</span>
+          <span class="tag dark">REAL DATA</span>
+        </div>
+        <div class="hero-number">30,000</div>
+        <div class="hero-sub">清洗后 <strong>29,753</strong> 条通过价格与品类校验<br>覆盖 Olist 真实订单与三个货架平台快照</div>
+        <div class="hero-mini-grid">
+          <div class="hero-mini"><span>价格中位数</span><strong>$14.99</strong></div>
+          <div class="hero-mini"><span>平均评分</span><strong>4.11 / 5</strong></div>
+          <div class="hero-mini"><span>评分覆盖率</span><strong>98.8%</strong></div>
+          <div class="hero-mini"><span>品类数</span><strong>11</strong></div>
+        </div>
+      </aside>
+    </section>
+
+    <section class="wrap">
+      <div class="kpi-grid">
+        <div class="kpi">
+          <div class="label">清洗后竞品记录</div>
+          <div class="value" id="kpiRecords">30,000</div>
+          <div class="sub">4 个平台 · 固定抽样口径</div>
+        </div>
+        <div class="kpi">
+          <div class="label">覆盖平台</div>
+          <div class="value" id="kpiPlatforms">4</div>
+          <div class="sub">Olist / Amazon / Walmart / Lazada</div>
+        </div>
+        <div class="kpi">
+          <div class="label">统一品类</div>
+          <div class="value" id="kpiCategories">11</div>
+          <div class="sub">原始类目 → 消费决策类目</div>
+        </div>
+        <div class="kpi">
+          <div class="label">价格中位数</div>
+          <div class="value" id="kpiPrice">$14.99</div>
+          <div class="sub">有效样本 · 统一折算 USD</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap section" id="market">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">01 / MARKET</div>
+          <h2>先看大盘，再看价格空位</h2>
+          <p>真实订单告诉你市场在长，货架平台告诉你竞争者在什么价位。两条线放在一起，才是直播选品的决策背景。</p>
+        </div>
+        <a class="btn small ghost" href="../charts/01_monthly_gmv.png" download>下载当前图表</a>
+      </div>
+
+      <article class="card">
+        <div class="card-head">
+          <div>
+            <h3>Olist 月度 GMV：2017 年 11 月大促后进入增长平台期</h3>
+            <p>真实订单口径 · BRL 按固定汇率折算 USD · 仅保留完整月份</p>
+          </div>
+          <span class="tag real">真实订单</span>
+        </div>
+        <div class="chart tall" id="gmvChart" role="img" aria-label="Olist 月度 GMV 折线图"></div>
+        <details class="data-table">
+          <summary>查看数据表</summary>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>月份</th><th class="num">GMV (USD)</th><th class="num">订单数</th><th class="num">客单价</th></tr></thead>
+              <tbody id="gmvTable"></tbody>
+            </table>
+          </div>
+        </details>
+        <div class="card-foot">
+          <span>数据：Olist Brazilian E-Commerce Public Dataset · 2017-01 至 2018-08</span>
+          <a href="../charts/01_monthly_gmv.png" download>01_monthly_gmv.png</a>
+        </div>
+      </article>
+
+      <div class="grid-2" style="margin-top:18px">
+        <article class="card">
+          <div class="card-head">
+            <div>
+              <h3>平台价格中位数</h3>
+              <p>统一折算 USD；仅统计通过价格与品类校验的商品</p>
+            </div>
+            <span class="tag blue">PRICE</span>
+          </div>
+          <div class="chart medium" id="priceChart" role="img" aria-label="各平台价格中位数横向条形图"></div>
+          <details class="data-table">
+            <summary>查看数据表</summary>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>平台</th><th class="num">有效样本</th><th class="num">中位价</th><th class="num">评分覆盖</th></tr></thead>
+                <tbody id="priceTable"></tbody>
+              </table>
+            </div>
+          </details>
+          <div class="card-foot">
+            <span>Amazon 最贵，Lazada 最低；Olist 处于 $15 以下</span>
+            <a href="../charts/02_platform_price.png" download>PNG</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <div>
+              <h3>品类供给结构</h3>
+              <p>按 30,000 条竞品记录的商品数占比；品类由原始类目统一映射</p>
+            </div>
+            <span class="tag blue">MIX</span>
+          </div>
+          <div class="chart medium" id="categoryChart" role="img" aria-label="品类供给结构横向条形图"></div>
+          <details class="data-table">
+            <summary>查看数据表</summary>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>品类</th><th class="num">商品数</th><th class="num">占比</th><th class="num">中位价</th></tr></thead>
+                <tbody id="categoryTable"></tbody>
+              </table>
+            </div>
+          </details>
+          <div class="card-foot">
+            <span>家居生活 35.5% 供给，是最大的选品池</span>
+            <a href="../charts/03_category_mix.png" download>PNG</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="wrap section tight">
+      <div class="insights">
+        <div class="insight">
+          <div class="num">INSIGHT 01</div>
+          <h4>家居生活是最大的供给池，也是最好的引流款</h4>
+          <p>35.5% 的竞品集中在家居生活，中位价 $15.03，接近全样本 $14.99。供给密度高、价格透明，适合做直播间引流与比价锚点。</p>
+        </div>
+        <div class="insight">
+          <div class="num">INSIGHT 02</div>
+          <h4>$10–30 是共识价格带，$100–300 是空位</h4>
+          <p>Walmart 55% 的竞品落在 $10–30；Olist 41%、Amazon 42%。但 Amazon 仍有 10% 在 $100–300，说明高客单需要品牌与内容能力，不是简单低价内卷。</p>
+        </div>
+        <div class="insight">
+          <div class="num">INSIGHT 03</div>
+          <h4>评分覆盖很整齐，销量口径却参差不齐</h4>
+          <p>全样本评分覆盖 98.8%，但 Walmart 没有可用的销量字段，Amazon 只有 20.4% 有 bought_past_month。选品模型必须显式标注“真实销量 / 平台口径 / 无数据”。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap section" id="bands">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">02 / PRICE BANDS</div>
+          <h2>价格带：平台之间的竞争空位</h2>
+          <p>把 30,000 条有效竞品按 $10 / $30 / $100 / $300 切开。同一价格带里，不同平台的评分与销量覆盖并不对等。</p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <article class="card">
+          <div class="card-head">
+            <div>
+              <h3>各平台价格带分布</h3>
+              <p>100% 堆叠 · 分段间留白 2px · 只展示有效竞品</p>
+            </div>
+            <span class="tag blue">SHARE</span>
+          </div>
+          <div class="chart" id="bandChart" role="img" aria-label="各平台价格带 100% 堆叠条形图"></div>
+          <details class="data-table">
+            <summary>查看数据表</summary>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>平台</th><th>价格带</th><th class="num">商品数</th><th class="num">占比</th></tr></thead>
+                <tbody id="bandTable"></tbody>
+              </table>
+            </div>
+          </details>
+          <div class="card-foot">
+            <span>Walmart 最集中在 $10–30；Lazada 高价长尾最厚</span>
+            <a href="../charts/04_price_bands.png" download>04_price_bands.png</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <div>
+              <h3>数据质量：先承认口径不一致</h3>
+              <p>这不是“脏数据”，而是多平台竞争分析的真实起点。</p>
+            </div>
+            <span class="tag est">QUALITY</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>平台</th><th class="num">记录</th><th class="num">评分缺失</th><th class="num">销量缺失</th><th class="num">价格异常</th></tr></thead>
+              <tbody id="qualityTable"></tbody>
+            </table>
+          </div>
+          <div class="callout" style="margin-top:16px">
+            <strong>口径统一规则</strong>
+            <p>价格统一折算 USD；评分 0 视为缺失；销量只在有真实字段的平台计算，不用评论数硬凑 GMV。所有假设写在 <span class="mono">docs/methodology.md</span>。</p>
+          </div>
+          <div class="card-foot">
+            <span>样本经过平台内去重、价格区间校验、品类映射</span>
+            <a href="../data/processed/competitor_products.csv" download>下载 30,000 条 CSV</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="wrap section" id="method">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">03 / METHOD</div>
+          <h2>从原始 CSV 到可交互 Demo</h2>
+          <p>Python 只负责装载与出图；清洗、口径统一和指标计算全部落在 SQL 里，保证每一步都能复查。</p>
+        </div>
+        <a class="btn small ghost" href="../README.md">查看 README</a>
+      </div>
+
+      <div class="method">
+        <div class="step">
+          <div class="step-num">01</div>
+          <h4>采集与装载</h4>
+          <p>Olist 10 万订单 + 3 个平台各 1,000 条快照，先全部读成 VARCHAR。</p>
+        </div>
+        <div class="step">
+          <div class="step-num">02</div>
+          <h4>SQL 清洗</h4>
+          <p>订单有效性、价格解析、币种换算、品类映射、评分与销量口径归一。</p>
+        </div>
+        <div class="step">
+          <div class="step-num">03</div>
+          <h4>指标与图表</h4>
+          <p>输出 30,000 条商品级竞品表，再用 matplotlib 生成 6 张统一视觉图表。</p>
+        </div>
+        <div class="step">
+          <div class="step-num">04</div>
+          <h4>静态 Demo</h4>
+          <p>3 个页面、离线可打开；竞品筛选与融资场景均为前端交互。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap section tight">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">04 / DELIVERABLES</div>
+          <h2>图表包</h2>
+          <p>6 张 170 dpi PNG，命名与 SQL 输出一一对应，可直接放进融资计划书或路演材料。</p>
+        </div>
+      </div>
+      <div class="grid-3">
+        <a class="card" href="../charts/01_monthly_gmv.png" download><h3 style="font-size:13px;margin:0 0 6px">01 · 月度 GMV 趋势</h3><p class="hint">Olist 真实订单 · 2017-01 至 2018-08</p></a>
+        <a class="card" href="../charts/02_platform_price.png" download><h3 style="font-size:13px;margin:0 0 6px">02 · 平台价格中位数</h3><p class="hint">4 平台 · 统一 USD 口径</p></a>
+        <a class="card" href="../charts/03_category_mix.png" download><h3 style="font-size:13px;margin:0 0 6px">03 · 品类供给结构</h3><p class="hint">11 个统一品类 · 商品数占比</p></a>
+        <a class="card" href="../charts/04_price_bands.png" download><h3 style="font-size:13px;margin:0 0 6px">04 · 价格带分布</h3><p class="hint">5 个价格带 · 平台对比</p></a>
+        <a class="card" href="../charts/05_price_rating.png" download><h3 style="font-size:13px;margin:0 0 6px">05 · 价格—评分—热度</h3><p class="hint">5,000 条分层抽样 · 气泡图</p></a>
+        <a class="card" href="../charts/06_finance.png" download><h3 style="font-size:13px;margin:0 0 6px">06 · 融资测算</h3><p class="hint">3 年营收 / 净利 / 累计盈亏</p></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div>
+        <strong>电商竞品分析与直播选品测算</strong><br>
+        数据：Olist Brazilian E-Commerce Public Dataset（Kaggle）· Amazon / Walmart / Lazada 公开样本（Bright Data）<br>
+        仅用于作品集展示，不构成商业或投资建议。
+      </div>
+      <div class="footer-links">
+        <a href="competitors.html">竞品对比</a>
+        <a href="finance.html">融资测算</a>
+        <a href="../README.md">README</a>
+        <a href="../docs/methodology.md">方法论</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/echarts.min.js"></script>
+  <script src="data/dashboard.js"></script>
+  <script src="assets/common.js"></script>
+  <script src="assets/index.js"></script>
+</body>
+</html>

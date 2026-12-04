@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>竞品对比 · 电商竞品分析与直播选品测算</title>
+  <meta name="description" content="按平台、品类和价格带筛选 30,000 条竞品，查看价格、评分与热度分布。">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">EC</span>
+        <span class="brand-text">COMPETE<small>直播电商竞品实验室</small></span>
+      </a>
+      <nav class="nav" aria-label="主导航">
+        <a href="index.html">市场总览</a>
+        <a href="competitors.html" class="active">竞品对比</a>
+        <a href="finance.html">融资测算</a>
+      </nav>
+      <div class="header-badge"><span class="dot"></span>30,000 SKU · 4 平台</div>
+    </div>
+  </header>
+
+  <main>
+    <section class="wrap hero compact">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="eyebrow-line"></span>COMPETITOR EXPLORER</div>
+        <h1>竞品对比：先看价格带，<br><span class="accent">再决定跟不跟</span></h1>
+        <p class="lead">
+          2,000 条交互样本（从 5,000 条中抽样）支持前端筛选。选平台、选品类、选价格带，气泡与榜单同步更新；
+          全量价格带和卖家集中度放在下方做对照。
+        </p>
+        <div class="hero-meta">
+          <span>气泡大小 = 评论数（热度代理）</span>
+          <span>颜色 = 平台类型</span>
+          <span>价格统一 USD</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap">
+      <div class="card filter-bar" aria-label="竞品筛选">
+        <label class="filter">
+          <span>平台</span>
+          <select id="fPlatform">
+            <option value="all">全部平台</option>
+          </select>
+        </label>
+        <label class="filter">
+          <span>品类</span>
+          <select id="fCategory">
+            <option value="all">全部品类</option>
+          </select>
+        </label>
+        <label class="filter">
+          <span>价格带</span>
+          <select id="fBand">
+            <option value="all">全部价格带</option>
+            <option value="< $10">&lt; $10</option>
+            <option value="$10–30">$10–30</option>
+            <option value="$30–100">$30–100</option>
+            <option value="$100–300">$100–300</option>
+            <option value="$300+">$300+</option>
+          </select>
+        </label>
+        <button class="btn small ghost" id="resetFilters" type="button">重置筛选</button>
+        <div class="filter-count" id="filterCount">交互样本 2,000 条</div>
+      </div>
+
+      <div class="kpi-grid" style="margin:0 0 18px">
+        <div class="kpi">
+          <div class="label">当前样本</div>
+          <div class="value" id="filteredCount">—</div>
+          <div class="sub">有评分且有评论数</div>
+        </div>
+        <div class="kpi">
+          <div class="label">价格中位数</div>
+          <div class="value" id="filteredMedian">—</div>
+          <div class="sub">统一折算 USD</div>
+        </div>
+        <div class="kpi">
+          <div class="label">平均评分</div>
+          <div class="value" id="filteredRating">—</div>
+          <div class="sub">满分 5 分</div>
+        </div>
+        <div class="kpi">
+          <div class="label">评论数中位数</div>
+          <div class="value" id="filteredReviews">—</div>
+          <div class="sub">热度代理，不是销量</div>
+        </div>
+      </div>
+
+      <article class="card">
+        <div class="card-head">
+          <div>
+            <h3>价格—评分—热度气泡图</h3>
+            <p>横轴为对数价格；气泡越大评论越多；只展示有评分且有评论的有效商品</p>
+          </div>
+          <span class="tag blue">2,000 SAMPLE</span>
+        </div>
+        <div class="chart tall" id="bubbleChart" role="img" aria-label="价格评分热度气泡图"></div>
+        <div class="card-foot">
+          <span>评论数跨平台不可直接比较，仅作热度参考</span>
+          <a href="../charts/05_price_rating.png" download>05_price_rating.png</a>
+        </div>
+      </article>
+
+      <article class="card" style="margin-top:18px">
+        <div class="card-head">
+          <div>
+            <h3>竞品清单</h3>
+            <p>按评论数排序，展示当前筛选下前 20 条</p>
+          </div>
+          <span class="tag">TOP 20</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>商品</th><th>平台</th><th>品类</th>
+                <th class="num">价格</th><th class="num">评分</th><th class="num">评论数</th><th class="num">月销估算</th>
+              </tr>
+            </thead>
+            <tbody id="competitorTable"></tbody>
+          </table>
+        </div>
+        <div class="card-foot">
+          <span>月销估算仅在平台提供销量字段时显示；Walmart 无销量口径</span>
+          <a href="../data/processed/competitor_products.csv" download>下载全量 CSV</a>
+        </div>
+      </article>
+    </section>
+
+    <section class="wrap section">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">CONTEXT</div>
+          <h2>全量对照：价格带与卖家集中度</h2>
+          <p>这两张图使用全量口径，不随上方筛选变化。前者看平台价格结构，后者看 Olist 真实订单的卖家集中度。</p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <article class="card">
+          <div class="card-head">
+            <div>
+              <h3>全量价格带分布</h3>
+              <p>29,753 条有效竞品 · 100% 堆叠</p>
+            </div>
+            <span class="tag blue">ALL</span>
+          </div>
+          <div class="chart" id="bandChart2" role="img" aria-label="全量价格带堆叠条形图"></div>
+          <details class="data-table">
+            <summary>查看数据表</summary>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>平台</th><th>价格带</th><th class="num">商品数</th><th class="num">占比</th></tr></thead>
+                <tbody id="bandTable2"></tbody>
+              </table>
+            </div>
+          </details>
+          <div class="card-foot">
+            <span>Walmart 最集中在 $10–30；Lazada 高价长尾最厚</span>
+            <a href="../charts/04_price_bands.png" download>PNG</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <div>
+              <h3>Olist 卖家集中度</h3>
+              <p>真实订单 GMV · 头部 10 家卖家 · 单一百分比轴</p>
+            </div>
+            <span class="tag real">ACTUAL</span>
+          </div>
+          <div class="chart" id="sellerChart" role="img" aria-label="Olist 卖家 GMV 份额与累计份额图"></div>
+          <details class="data-table">
+            <summary>查看数据表</summary>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>卖家</th><th class="num">商品数</th><th class="num">GMV</th><th class="num">累计份额</th></tr></thead>
+                <tbody id="sellerTable"></tbody>
+              </table>
+            </div>
+          </details>
+          <div class="card-foot">
+            <span>卖家 ID 已匿名化；份额基于 27,000 条 Olist 商品样本</span>
+            <a href="../data/processed/competitor_products.csv" download>CSV</a>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div>
+        <strong>电商竞品分析与直播选品测算</strong><br>
+        数据：Olist Brazilian E-Commerce Public Dataset（Kaggle）· Amazon / Walmart / Lazada 公开样本（Bright Data）<br>
+        仅用于作品集展示，不构成商业或投资建议。
+      </div>
+      <div class="footer-links">
+        <a href="index.html">市场总览</a>
+        <a href="finance.html">融资测算</a>
+        <a href="../README.md">README</a>
+        <a href="../docs/methodology.md">方法论</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/echarts.min.js"></script>
+  <script src="data/dashboard.js"></script>
+  <script src="assets/common.js"></script>
+  <script src="assets/competitors.js"></script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+{
+  "year_labels": ["Y1", "Y2", "Y3"],
+  "year1_gmv": 3600000,
+  "gmv_growth": [0.75, 0.50],
+  "take_rate": 0.18,
+  "creator_commission_rate": 0.03,
+  "fulfillment_rate": 0.02,
+  "marketing_rate": 0.07,
+  "fixed_cost_year1": 300000,
+  "fixed_cost_growth": 0.15,
+  "tax_rate": 0.06,
+  "financing_ask": 300000,
+  "runway_months": 18,
+  "note": "GMV 为经营假设，不由 30,000 条公开样本外推；AOV、价格与品类结构来自数据。"
+}

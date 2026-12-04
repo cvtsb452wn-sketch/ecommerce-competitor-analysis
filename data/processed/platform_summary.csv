@@ -1,0 +1,5 @@
+platform,platform_type,n_records,n_valid,median_price_usd,avg_rating,rating_coverage,sales_coverage,median_reviews,gmv_monthly_usd
+Olist,交易型平台,27000,26962,14.63,4.07,0.995,1.0,1.0,197763.38
+Lazada,货架型平台,1000,796,14.01,4.88,0.702,0.795,9.0,796738.24
+Walmart,货架型平台,1000,998,19.99,4.34,1.0,0.0,47.0,
+Amazon,货架型平台,1000,997,26.99,4.4,1.0,0.202,460.0,3046122.0

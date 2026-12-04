@@ -1,0 +1,5 @@
+platform,n_records,rating_missing,sales_missing,price_outliers,other_category,estimated_sales
+Olist,27000,124,0,38,1343,0
+Lazada,1000,296,191,204,0,1000
+Walmart,1000,0,1000,2,4,1000
+Amazon,1000,0,796,0,19,1000

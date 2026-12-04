@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>融资测算 · 电商竞品分析与直播选品测算</title>
+  <meta name="description" content="基于竞品数据的直播电商三年营收、净利与盈亏平衡测算。">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">EC</span>
+        <span class="brand-text">COMPETE<small>直播电商竞品实验室</small></span>
+      </a>
+      <nav class="nav" aria-label="主导航">
+        <a href="index.html">市场总览</a>
+        <a href="competitors.html">竞品对比</a>
+        <a href="finance.html" class="active">融资测算</a>
+      </nav>
+      <div class="header-badge"><span class="dot"></span>30,000 SKU · 4 平台</div>
+    </div>
+  </header>
+
+  <main>
+    <section class="wrap hero compact">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="eyebrow-line"></span>FINANCING MODEL</div>
+        <h1>融资测算：$300K<br><span class="accent">够不够跑到累计转正？</span></h1>
+        <p class="lead">
+          用竞品数据给出定价与品类假设，再用一套透明的经营模型算三年营收、净利和资金缺口。
+          所有参数都可以在左侧调整，图表与盈亏平衡点实时重算。
+        </p>
+        <div class="hero-meta">
+          <span>GMV 为经营假设，不由样本外推</span>
+          <span>抽佣 / 营销 / 固定成本可调</span>
+          <span>可下载假设 JSON</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap">
+      <div class="kpi-grid">
+        <div class="kpi">
+          <div class="label">建议融资</div>
+          <div class="value" id="finAsk">$300K</div>
+          <div class="sub">覆盖 18 个月 runway</div>
+        </div>
+        <div class="kpi">
+          <div class="label">累计转正</div>
+          <div class="value" id="finBreakEven">第 28 个月</div>
+          <div class="sub">按当前假设</div>
+        </div>
+        <div class="kpi">
+          <div class="label">峰值资金缺口</div>
+          <div class="value" id="finGap">$84K</div>
+          <div class="sub">累计净利最低点</div>
+        </div>
+        <div class="kpi">
+          <div class="label">Y3 净利</div>
+          <div class="value" id="finNetY3">$160K</div>
+          <div class="sub">税后 · 经营假设</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap section">
+      <div class="finance-layout">
+        <aside class="card controls">
+          <div class="card-head">
+            <div>
+              <h3>经营假设</h3>
+              <p>拖动参数，右侧图表和表格实时更新</p>
+            </div>
+            <span class="tag blue">LIVE</span>
+          </div>
+
+          <div class="scenario-row" role="group" aria-label="情景预设">
+            <button class="btn ghost" type="button" data-scenario="conservative">保守</button>
+            <button class="btn ghost active" type="button" data-scenario="base">基准</button>
+            <button class="btn ghost" type="button" data-scenario="aggressive">进取</button>
+          </div>
+
+          <label class="control">
+            <div class="control-head"><span>Y1 GMV</span><output id="oGmv">$3.6M</output></div>
+            <input type="range" id="sGmv" min="1" max="8" step="0.2" value="3.6">
+            <div class="range-scale"><span>$1M</span><span>$8M</span></div>
+          </label>
+
+          <label class="control">
+            <div class="control-head"><span>平台抽佣率</span><output id="oTake">18%</output></div>
+            <input type="range" id="sTake" min="10" max="30" step="1" value="18">
+            <div class="range-scale"><span>10%</span><span>30%</span></div>
+          </label>
+
+          <label class="control">
+            <div class="control-head"><span>Y2 GMV 增速</span><output id="oGrowth2">75%</output></div>
+            <input type="range" id="sGrowth2" min="20" max="120" step="5" value="75">
+            <div class="range-scale"><span>20%</span><span>120%</span></div>
+          </label>
+
+          <label class="control">
+            <div class="control-head"><span>Y3 GMV 增速</span><output id="oGrowth3">50%</output></div>
+            <input type="range" id="sGrowth3" min="10" max="100" step="5" value="50">
+            <div class="range-scale"><span>10%</span><span>100%</span></div>
+          </label>
+
+          <label class="control">
+            <div class="control-head"><span>营销费率（占 GMV）</span><output id="oMarketing">7%</output></div>
+            <input type="range" id="sMarketing" min="3" max="15" step="0.5" value="7">
+            <div class="range-scale"><span>3%</span><span>15%</span></div>
+          </label>
+
+          <label class="control">
+            <div class="control-head"><span>年固定成本</span><output id="oFixed">$300K</output></div>
+            <input type="range" id="sFixed" min="150" max="600" step="10" value="300">
+            <div class="range-scale"><span>$150K</span><span>$600K</span></div>
+          </label>
+
+          <div class="callout" id="financeCallout">
+            <strong>第 28 个月累计转正</strong>
+            <p>峰值资金缺口 $84K；建议融资 $300K，覆盖 18 个月 runway 与安全垫。</p>
+          </div>
+
+          <button class="btn ghost" type="button" id="downloadAssumptions" style="width:100%;margin-top:14px">
+            下载当前假设与测算 JSON
+          </button>
+          <p class="hint">固定成本含团队、内容制作与后台；创作者佣金 3% + 履约 2% 计入 COGS。GMV 是经营假设，不是对公开样本的外推。</p>
+        </aside>
+
+        <div class="finance-charts">
+          <article class="card">
+            <div class="card-head">
+              <div>
+                <h3>营收与毛利</h3>
+                <p>营收 = GMV × 抽佣率；毛利 = 营收 − 创作者佣金 − 履约成本</p>
+              </div>
+              <span class="tag">USD</span>
+            </div>
+            <div class="chart medium" id="revChart" role="img" aria-label="三年营收与毛利柱状图"></div>
+          </article>
+
+          <article class="card">
+            <div class="card-head">
+              <div>
+                <h3>净利与累计净利</h3>
+                <p>红色为亏损年，绿色为盈利年；折线为累计净利</p>
+              </div>
+              <span class="tag">BREAK-EVEN</span>
+            </div>
+            <div class="chart medium" id="netChart" role="img" aria-label="净利与累计净利图"></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap section tight">
+      <div class="grid-2">
+        <article class="card">
+          <div class="card-head">
+            <div>
+              <h3>三年测算明细</h3>
+              <p>所有金额为 USD；税率为 6%，仅对正 EBIT 计税</p>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>年份</th><th class="num">GMV</th><th class="num">营收</th><th class="num">毛利</th>
+                  <th class="num">营销</th><th class="num">固定成本</th><th class="num">净利</th><th class="num">累计净利</th>
+                </tr>
+              </thead>
+              <tbody id="projectionTable"></tbody>
+            </table>
+          </div>
+          <div class="card-foot">
+            <span>模型参数见 config/finance.json</span>
+            <a href="../charts/06_finance.png" download>06_finance.png</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <div>
+              <h3>数据给到的定价锚点</h3>
+              <p>来自 30,000 条竞品的实测，不是经营假设</p>
+            </div>
+            <span class="tag real">DATA</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <tbody>
+                <tr><td>Olist 订单客单价中位数</td><td class="num" id="ctxAov">$19.48</td></tr>
+                <tr><td>竞品价格中位数</td><td class="num" id="ctxPrice">$14.99</td></tr>
+                <tr><td>最大供给品类</td><td class="num" id="ctxCategory">家居生活</td></tr>
+                <tr><td>最大品类供给占比</td><td class="num" id="ctxShare">35.5%</td></tr>
+                <tr><td>全样本评分覆盖率</td><td class="num" id="ctxRatingCov">98.8%</td></tr>
+                <tr><td>有真实销量口径的占比</td><td class="num" id="ctxSalesCov">93.4%</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="callout" style="margin-top:16px">
+            <strong>怎么读这组数</strong>
+            <p>AOV 与价格中位数决定“卖多少钱”；品类结构决定“先卖什么”；销量覆盖率提醒你“哪些平台不能用来估算 GMV”。经营模型的 GMV 需要单独成立。</p>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div>
+        <strong>电商竞品分析与直播选品测算</strong><br>
+        数据：Olist Brazilian E-Commerce Public Dataset（Kaggle）· Amazon / Walmart / Lazada 公开样本（Bright Data）<br>
+        仅用于作品集展示，不构成商业或投资建议。
+      </div>
+      <div class="footer-links">
+        <a href="index.html">市场总览</a>
+        <a href="competitors.html">竞品对比</a>
+        <a href="../README.md">README</a>
+        <a href="../docs/methodology.md">方法论</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/echarts.min.js"></script>
+  <script src="data/dashboard.js"></script>
+  <script src="assets/common.js"></script>
+  <script src="assets/finance.js"></script>
+</body>
+</html>

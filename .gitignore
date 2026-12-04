@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Generated / raw data (regenerate with scripts/download_data.py)
+data/raw/
+data/processed/analysis.duckdb
+*.duckdb.wal
+*.part
+
+# Local test artifacts
+site/_test_nojs.html
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
